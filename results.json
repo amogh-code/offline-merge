@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-24",
+  "random": { "command": "node test/fuzz.mjs 40000 100000", "rounds": 40000, "words": 1073111, "missing": 0, "split": 1, "phones": "2 to 5" },
+  "git": {
+    "command": "node test/git-merges.mjs <repo>",
+    "repos": ["EbookFoundation/free-programming-books", "jlevy/the-art-of-command-line", "progit/progit2", "donnemartin/system-design-primer", "vuejs/docs"],
+    "files": 828, "gitCould": 692, "sameAsGit": 685, "gitGaveUp": 136, "sameAsPerson": 39
+  },
+  "typo": { "what": "both sides change teh to the, then merge", "merge": "the", "yjs 13.6.33": "thethe", "automerge 3.6.0": "thhe" },
+  "speed": {
+    "command": "node test/speed.mjs automerge-paper.json.gz merge",
+    "what": "259,778 keystrokes of a real 105 kB paper, middle of three runs, one core",
+    "merge": { "typing": 5999, "opening": 90, "zipped": 190000 },
+    "yjs": { "typing": 1619, "opening": 34, "zipped": 106000 },
+    "automerge": { "typing": 7421, "opening": 180, "zipped": 129000 }
+  }
+}

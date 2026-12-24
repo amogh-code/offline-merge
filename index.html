@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Offline Merge</title>
+<meta name="description" content="Two people change the same thing with no signal. Join them later and nothing is lost. One script file for any website.">
+<meta property="og:title" content="Offline Merge">
+<meta property="og:description" content="Two people change the same thing with no signal. Zip it up and nothing is lost.">
+<meta property="og:image" content="https://amogh-code.github.io/offline-merge/shots/share.jpg">
+<meta name="theme-color" content="#5330DC">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/chango.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+#hero{height:max(100svh,600px);max-height:1100px;overflow:hidden;color:#fff}
+#hero h1{position:absolute;inset:0 0 auto;top:clamp(74px,11svh,124px);display:block;height:0;font-size:min(8.4vw,13svh);line-height:.94;letter-spacing:-.01em;pointer-events:none}
+#hero h1 span{position:absolute;top:0;white-space:nowrap;will-change:transform}
+#hero h1 .l{right:calc(50% + .24em)}#hero h1 .r{left:calc(50% + .24em)}
+#hero h1.won .l,#hero h1.won .r{animation:won .7s var(--spring)}
+@keyframes won{0%{translate:0 14px;scale:.94}}
+.said{position:absolute;top:calc(clamp(74px,11svh,124px) + min(8.4vw,13svh)*1.16);width:calc(50% - 60px);font-size:clamp(17px,1.65vw,24px);line-height:1.22;will-change:transform}
+.said.l{right:calc(50% + 40px);text-align:right}.said.r{left:calc(50% + 40px)}
+.row{position:absolute;left:0;right:0;height:0}
+.half{position:absolute;top:0;width:min(33vw,410px);min-height:46px;display:flex;flex-direction:column;justify-content:center;translate:0 -50%;padding:7px 15px 8px;background:var(--label);color:var(--ink);font-size:clamp(17px,1.55vw,22px);line-height:1.15;border-radius:4px;will-change:transform,opacity}
+.half::before{content:"";position:absolute;inset:4px;border:1.6px dashed var(--ann);border-radius:2px;opacity:.55;pointer-events:none}
+.half.r::before,.half.r .who{border-color:var(--bo);color:var(--bo)}
+.half.l{right:calc(50% + 40px)}.half.r{left:calc(50% + 40px)}
+.half s{text-decoration-thickness:3px;text-decoration-color:#C2185B}
+.half.none{visibility:hidden}
+.one{position:absolute;left:50%;top:0;translate:-50% -50%;width:min(82vw,620px);min-height:52px;display:flex;align-items:center;justify-content:center;gap:.6em;flex-wrap:wrap;padding:8px 20px 9px;background:var(--label);color:var(--ink);font-weight:700;font-size:clamp(20px,2.1vw,30px);line-height:1.15;text-align:center;border-radius:4px;box-shadow:0 5px 0 rgba(24,15,61,.35);opacity:0;scale:.5 .8;visibility:hidden;transition:scale .6s var(--spring),opacity .12s,visibility 0s .15s;z-index:5}
+.one::before{content:"";position:absolute;inset:4px;border:1.6px dashed var(--ink);opacity:.35;border-radius:2px;pointer-events:none}
+.on .one{opacity:1;scale:1;visibility:visible;transition:scale .6s var(--spring),opacity .1s}
+.on .half{opacity:0;transition:opacity .1s;pointer-events:none}
+.one small{font-weight:500;font-size:.68em}
+.one button{position:relative;z-index:1;min-height:44px;border:0;border-radius:8px;padding:5px 14px;font-weight:700}
+.one button.a{background:var(--ann);color:#fff;box-shadow:none}.one button.b{background:var(--bo);color:#fff;box-shadow:none}
+.after{position:absolute;z-index:9;left:50%;bottom:clamp(22px,4.4svh,46px);translate:-50% 0;display:flex;gap:14px;align-items:center;opacity:0;visibility:hidden;transition:opacity .3s}
+.after.on{opacity:1;visibility:visible}
+.what{background:var(--label)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,64px);margin-top:clamp(28px,4vw,60px)}
+.phone{border-radius:14px;overflow:hidden;background:#fff}
+.phone p{padding:14px 20px;font-size:clamp(18px,1.6vw,24px);border-top:2px solid #E3DEFA}
+.phone h3{padding:14px 20px;color:#fff;background:var(--ann)}.phone:last-child h3{background:var(--bo)}
+.gone{position:relative}.gone.zap{animation:zap .7s both}@keyframes zap{40%{transform:translateX(8px)}to{opacity:.16;text-decoration:line-through;transform:none}}
+.guess{background:var(--ann);color:#fff}
+.picks{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.picks button{flex:1 1 200px;min-height:92px;border:0;border-radius:8px;background:var(--label);color:var(--ink);font-weight:700;font-size:clamp(20px,2vw,29px);padding:14px;transition:transform .5s var(--spring),background .2s,opacity .2s}
+@media (hover:hover){.picks button:not(:disabled):hover{transform:translateY(-5px)}}
+.picks .right{background:var(--brass)}.picks .wrong{opacity:.45}
+.told{min-height:3em;margin-top:22px;font-size:clamp(20px,1.8vw,26px);max-width:34em}
+.where{background:var(--bo);color:#fff}
+.uses{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,30px);margin-top:clamp(28px,4vw,56px);padding:0;list-style:none}
+.uses svg{width:100%;height:auto;display:block;background:var(--bo-deep);border-radius:10px}
+.uses h3{margin-top:.6em}
+.plug{background:var(--brass)}
+.plug .copy{margin-top:34px;max-width:900px}
+.plug .go{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.plug .pull{background:var(--ink);color:#fff}
+@media (max-width:700px){
+  #hero h1{font-size:min(12.6vw,8.4svh);line-height:.92}
+  #hero h1 .l{text-align:right}
+  #hero h1 .l,#hero h1 .r{white-space:pre-line}
+  #hero h1 .l{right:calc(50% + 12px)}#hero h1 .r{left:calc(50% + 12px)}
+  .said{top:calc(clamp(74px,11svh,124px) + min(12.6vw,8.4svh)*2.05);font-size:16px}
+  .said{width:calc(50% - 60px)}.said.l{right:calc(50% + 20px)}.said.r{left:calc(50% + 20px)}
+  .half{width:calc(50vw - 44px);padding:6px 10px 7px;font-size:16px}.half.l{right:calc(50% + 20px)}.half.r{left:calc(50% + 20px)}
+  .one{width:calc(100vw - 32px);font-size:20px;padding:7px 14px 8px;gap:.4em}
+  .after{bottom:max(84px,calc(774px - 100svh));width:calc(100vw - 32px);justify-content:center}
+  .sides{gap:10px}.phone h3,.phone p{padding:11px 12px;font-size:16.5px}
+  .uses{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){#hero{height:max(100svh,690px)}}
+@media (max-width:559px) and (max-height:600px){#hero{height:max(100svh,560px)}.row:nth-child(1),.row:nth-child(4){display:none}.after{bottom:70px}}
+@media (max-height:480px) and (min-width:560px){
+  #hero{height:max(100svh,430px)}#hero h1{top:58px;font-size:40px;white-space:nowrap}#hero h1 .l,#hero h1 .r{white-space:nowrap}
+  .said{top:104px;font-size:16px}.row:nth-child(1),.row:nth-child(4){display:none}.after{bottom:14px}.half{min-height:40px}.one{min-height:46px;font-size:20px}
+}
+</style>
+</head>
+<body>
+<header id="hero" class="jacket">
+  <span class="name">Offline Merge</span>
+  <nav aria-label="Pages"><ul class="loops"><li><a href="play.html">Playground</a></li><li><a href="test.html">Test it</a></li><li><a href="use.html">Plug it in</a></li></ul></nav>
+  <h1 aria-label="Pull up the zip."><span class="l" aria-hidden="true">Pull
+up</span><span class="r" aria-hidden="true">the
+zip.</span></h1>
+  <p class="said l">Ann changed the list. No signal.</p>
+  <p class="said r">So did Bo. No signal.</p>
+  <div id="rows"></div>
+  <div class="after"><a class="pull" href="play.html">Now you try it</a></div>
+</header>
+<main>
+<section class="band what"><div class="in">
+  <h2>What is it?</h2>
+  <p class="lead">One small file for any website or app. People change the same thing apart, and it joins their changes when they meet. The usual way, the last one to save wipes out the other:</p>
+  <div class="sides" id="usual"><div class="phone"><h3>Ann saves</h3><p class="gone">Tent, with pegs</p><p class="gone">3 water bottles</p><p class="gone">Chocolate</p></div><div class="phone"><h3>Bo saves a minute later</h3><p>Blue tent</p><p>4 water bottles</p><p>Torch</p></div></div>
+</div></section>
+<section class="band guess"><div class="in">
+  <h2>Ann threw the rope out. Bo was still writing on it.</h2>
+  <div class="picks" id="picks"><button>The rope goes</button><button data-right>The rope stays</button><button>It asks them</button></div>
+  <p class="told" aria-live="polite"></p>
+</div></section>
+<section class="band where"><div class="in">
+  <h2>Where would you use it?</h2>
+  <ul class="uses">
+    <li><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M20 118 62 52l26 38 30-58 62 86z" fill="#5330DC"/><path d="m118 32 17 24-14 8-10-8-8 6z" fill="#F5F4FF"/><path d="M48 118h34v-26H48z" fill="#FFD233"/><path d="M44 94 65 74l21 20z" fill="#F5F4FF"/></svg><h3>Trips and field work</h3></li>
+    <li><svg viewBox="0 0 200 140" aria-hidden="true"><rect x="22" y="28" width="90" height="70" rx="6" fill="#F5F4FF"/><rect x="88" y="48" width="90" height="70" rx="6" fill="#FFD233"/><path d="M22 42h90M88 62h90" stroke="#180F3D" stroke-width="5"/></svg><h3>Two tabs, one page</h3></li>
+    <li><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M30 58h140v66H30z" fill="#F5F4FF"/><path d="M22 58 38 26h124l16 32z" fill="#FFD233"/><path d="M48 26 40 58M80 26l-4 32M120 26l4 32M152 26l8 32" stroke="#180F3D" stroke-width="4"/><path d="M46 78h42v46H46z" fill="#5330DC"/></svg><h3>Shops with patchy internet</h3></li>
+    <li><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M40 24h84l34 34v62H40z" fill="#F5F4FF"/><path d="M124 24v34h34z" fill="#FFD233"/><path d="M56 72h40M56 90h84M56 106h58" stroke="#5330DC" stroke-width="7"/></svg><h3>Writing together</h3></li>
+  </ul>
+</div></section>
+<section class="band plug"><div class="in">
+  <h2>Three lines to join two people</h2>
+  <div class="copy"><button type="button">Copy</button><pre>&lt;script src="https://amogh-code.github.io/offline-merge/merge.js"&gt;&lt;/script&gt;
+
+const doc = Merge.open({ who: 'Ann', start: { items: [] } })
+doc.change(d =&gt; { d.items.push('eggs') })
+doc.merge(packFromBo)      // and send Bo doc.pack()</pre></div>
+  <div class="go"><a class="pull" href="use.html">Plug it in</a><a class="thread" style="text-decoration:none;display:grid;place-items:center" href="test.html">See where it fails</a></div>
+</div></section>
+<div class="ends"><now-you-know>
+  <p>Every letter gets its own permanent name, so “after this letter” still makes sense when everything around it has moved.</p>
+  <p>No clock is used. Two phones can disagree about the time by a year and still agree on the list.</p>
+  <p>Tell a friend: if you both fix the same spelling mistake offline, it notices, and fixes it once.</p>
+</now-you-know></div>
+</main>
+<script src="merge.js"></script>
+<script type="module" src="home.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

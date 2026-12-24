@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Test it: Offline Merge</title>
+<meta name="description" content="Attacks on Offline Merge that run in your own browser: what holds, what gets through, and what to do about it.">
+<meta name="theme-color" content="#180F3D">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/chango.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+#hero{height:clamp(480px,100svh,1000px);color:#fff;overflow:hidden}
+#hero h1{position:absolute;top:clamp(84px,14svh,130px);left:var(--side);font-size:min(8vw,14svh);white-space:nowrap}
+#hero .go{position:absolute;left:var(--side);right:var(--side);bottom:104px;display:flex;gap:16px 24px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+#hero .go p{font-size:clamp(18px,1.7vw,25px);max-width:26em;margin-right:auto;background:var(--ink);padding:12px 18px;border-radius:8px}
+#hero .grip{pointer-events:none}
+.tests{background:var(--label)}.tests+.tests{background:var(--ann-pale)}
+.list{list-style:none;padding:0;margin-top:clamp(24px,3vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,42px) clamp(22px,5vw,80px)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding-top:44px;position:relative}
+.list button{min-height:44px;border:2px dashed var(--ink);background:none;border-radius:8px;padding:6px 14px;font-weight:700}
+.list button:disabled{opacity:.4}
+.list p{grid-column:1/-1;max-width:34em}.saw{font-weight:700}.saw:empty{display:none}
+.instead{padding-left:16px;border-left:5px solid var(--brass)}
+/* each test is a short zip: it closes as it runs, and bursts if the attack works */
+.mini{--p:0;position:absolute;left:0;right:0;top:6px;height:30px}
+.mini i{position:absolute;left:0;right:0;height:13px;background:linear-gradient(#28127F 0 0) 0 0/100% 5px no-repeat,repeating-linear-gradient(90deg,#E3A90F 0 7px,#0000 7px 14px) 0 5px/100% 8px no-repeat;top:0;transform:translateY(-1px);transition:transform .6s var(--spring)}
+.mini i+i{background:linear-gradient(#033F38 0 0) 0 8px/100% 5px no-repeat,repeating-linear-gradient(90deg,#0000 0 7px,#E3A90F 7px 14px) 0 0/100% 8px no-repeat;top:17px;transform:translateY(1px)}
+.mini b{position:absolute;top:0;left:0;width:26px;height:30px;border-radius:8px 14px 14px 8px;background:var(--brass);box-shadow:inset 0 -4px 0 #E3A90F;transform:translateX(calc(var(--p)*(var(--w,300px) - 26px)));transition:transform .25s linear}
+.on .mini i,.held .mini i{transform:translateY(3px)}.on .mini i+i,.held .mini i+i{transform:translateY(-6px)}
+.through .mini i{transform:translateY(-4px) rotate(-.8deg)}.through .mini i+i{transform:translateY(7px) rotate(.8deg)}
+.through .mini b{transform:translateX(calc(var(--w,300px)*.46)) rotate(24deg);transition:transform .6s var(--spring)}
+.wrong .saw{color:#A10F3C}
+.runs{background:var(--bo);color:#fff}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,70px);margin-top:clamp(28px,4vw,56px)}
+.big .fat{font-size:clamp(38px,5.4vw,84px);display:block;color:var(--brass)}
+.big p{margin-top:.5em;font-size:clamp(18px,1.6vw,23px);max-width:22em}
+.race{margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(22px,5vw,80px)}
+.race h3{margin-bottom:12px}.bar{display:grid;grid-template-columns:6.2em 1fr;align-items:center;gap:10px;margin:7px 0}.bar span:last-child{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}.bar i{display:block;height:26px;background:var(--bo-pale);border-radius:0 5px 5px 0;width:calc(var(--v)*(100% - 5em))}.bar.me i{background:var(--brass)}
+.fine{margin-top:34px;max-width:46em}.fine a{overflow-wrap:anywhere}
+@media (max-width:820px){.list,.big,.race{grid-template-columns:1fr}#hero h1{font-size:min(12.4vw,11svh);white-space:normal}#hero .go{bottom:96px;left:16px;right:16px;justify-content:flex-start}#hero .go p{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header id="hero" class="jacket">
+  <a class="name" href="./">Offline Merge</a>
+  <nav aria-label="Pages"><ul class="loops"><li><a href="play.html">Playground</a></li><li><a href="test.html" aria-current="page">Test it</a></li><li><a href="use.html">Plug it in</a></li></ul></nav>
+  <h1>Tug at the seams.</h1>
+  <div class="go"><p id="status" aria-live="polite">Seventeen attacks, run here, on your machine. Some of them work.</p><button class="pull" id="all" disabled>Attack it</button></div>
+</header>
+<main>
+<section class="band tests"><div class="in"><h2>Holds</h2><ul class="list" id="holds"></ul></div></section>
+<section class="band tests"><div class="in"><h2>Gets through</h2><ul class="list" id="through"></ul></div></section>
+<section class="band runs"><div class="in"><h2>The long runs</h2><div class="big" id="big"></div><div class="race" id="race"></div>
+<p class="fine" id="fine"></p></div></section>
+<div class="ends"><now-you-know>
+  <p>A merge can keep every letter and still make no sense. That is why it points at the spots a person should read.</p>
+  <p>Git gives up when two people touch the same line. Most of those lines were never really a fight.</p>
+  <p>Tell a friend: deleting something from a shared document rarely deletes it from its history.</p>
+</now-you-know></div>
+</main>
+<script src="merge.js"></script>
+<script type="module" src="test.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

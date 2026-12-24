@@ -1,0 +1,97 @@
+{
+  "title": "Offline Merge",
+  "words": "Nothing lost",
+  "line": "Pull up a zip to join two lists edited apart, then try to make a word disappear.",
+  "section": "tools",
+  "wow": 2,
+  "play": "play.html",
+  "superpower": true,
+  "file": "merge.js",
+  "what": [
+    "One script file that lets two or more people change the same thing with no signal, and joins their changes when they meet.",
+    "It is for anyone who builds a site or app: trip lists, shop stock, field notes, or one page open in two tabs. It needs no server of its own.",
+    "It shows its own weak spots. Seventeen attacks run in your browser: ten fail, seven work, and each of those says what to do."
+  ],
+  "pictures": [
+    {
+      "src": "shots/start.jpg",
+      "say": "Two lists, no signal"
+    },
+    {
+      "src": "shots/half.jpg",
+      "say": "Rows join as you pull"
+    },
+    {
+      "src": "shots/zipped.jpg",
+      "say": "Both people’s words, together"
+    },
+    {
+      "src": "shots/apart.jpg",
+      "say": "Change both phones"
+    },
+    {
+      "src": "shots/joined.jpg",
+      "say": "Zip, and count the words"
+    },
+    {
+      "src": "shots/through.jpg",
+      "say": "Attacks that work"
+    }
+  ],
+  "use": [
+    "Pull up the zip and watch two lists become one.",
+    "In the playground, change both phones, zip them, and try to lose a word.",
+    "Run the attacks, then paste a few lines to use the file on your own site."
+  ],
+  "built": [
+    "Every letter and list item gets a permanent name of its own. So “after this letter” still means the same thing when somebody else has moved everything around it.",
+    "You never say what you did. It compares before and after, and works out the smallest edit. A swapped word is swapped whole, so letters don’t shuffle.",
+    "When two people give different answers, one shows and the other is kept beside it. When one deletes what another is editing, the edit wins and both are told.",
+    "The hard part was two people making the same fix. Well known tools end up with “thethe”. This one notices the twin and shows it once, on every device, without anyone deciding.",
+    "Random tests with up to five devices found mistakes that hand-made tests missed, so every rule was run through 40,000 random rounds."
+  ],
+  "stack": [
+    {
+      "name": "JavaScript",
+      "why": "the whole engine, one readable file with nothing else inside"
+    },
+    {
+      "name": "Canvas",
+      "why": "the jacket and the zip"
+    },
+    {
+      "name": "Playwright",
+      "why": "pulls the zip by mouse, touch and keyboard before every release"
+    }
+  ],
+  "research": [
+    {
+      "text": "Two people typing in the same place can get their letters shuffled. This ordering rule keeps each person’s words whole, so the file uses it.",
+      "source": "Weidner and Kleppmann, The Art of the Fugue, 2023",
+      "url": "https://arxiv.org/abs/2305.00583"
+    },
+    {
+      "text": "Lists inside objects inside lists can merge without a server, if editing something also keeps everything around it alive.",
+      "source": "Kleppmann and Beresford, A Conflict-Free Replicated JSON Datatype, 2017",
+      "url": "https://arxiv.org/abs/1608.03960"
+    },
+    {
+      "text": "Moving a thing by deleting and adding it makes two when both people move it. Here a move only changes its place.",
+      "source": "Kleppmann, Moving Elements in List CRDTs, 2020",
+      "url": "https://martin.kleppmann.com/2020/04/27/papoc-list-move.html"
+    },
+    {
+      "text": "Real recordings of people writing together, used to check that the end of the page comes out letter for letter.",
+      "source": "Seph Gentle, editing-traces",
+      "url": "https://github.com/josephg/editing-traces"
+    }
+  ],
+  "limits": [
+    "It keeps every word, but it can’t keep the sense. Change the same word on both sides and a person has to read the result.",
+    "Two people can still sell the same last seat. No offline tool can stop that.",
+    "Deleted words stay in the history, and packs are not encrypted.",
+    "Names are labels. Anyone who has the document can write as anyone.",
+    "On a real 105 kB paper it was about four times slower than Yjs, and its saved file was almost twice as big.",
+    "Tested in Chrome at laptop and phone sizes, and in Node. Not yet on real phones, Safari or Firefox."
+  ]
+}
